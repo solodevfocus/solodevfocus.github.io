@@ -94,7 +94,7 @@ body.go .hud,body.go .nav{opacity:1}
 .heroS{position:relative;height:calc(100vh + 260vh);height:calc(100svh + 260svh)}
 .heroS.nogl{height:auto}.heroS.nogl .hero{position:relative}
 .anc{position:absolute;left:0;top:120vh;top:120svh;width:1px;height:1px;pointer-events:none}
-.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#1D0804;isolation:isolate}
+.hero{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;min-height:520px;overflow:hidden;background:#1D0804;isolation:isolate}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .h1{position:absolute;inset:0;display:none;place-items:center;margin:0;font-family:var(--display);font-weight:900;font-size:17vw;letter-spacing:-.04em;color:#FFF6EC}
 .nogl .h1{display:grid}
@@ -117,7 +117,7 @@ body.go .hud,body.go .nav{opacity:1}
 
 /* rooms (works + disciplines) */
 .pinsec{position:relative}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#8C1507}
+.pin{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:#8C1507}
 .works .pin,.disc .pin{background:#1F0804}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rfb{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:var(--silver);padding:24px}
@@ -174,7 +174,7 @@ body.go .hud,body.go .nav{opacity:1}
 .lq .t.r{color:#FBB653}.lq .t.b{color:#D93611}.lq .t.w{color:#FFF6EC}
 
 /* pastel lab */
-.pastel{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;z-index:3;background:linear-gradient(160deg,#FBB653 0%,#F27B26 45%,#D93611 100%)}
+.pastel{position:relative;height:100vh;height:100svh;height:100dvh;min-height:560px;overflow:hidden;z-index:3;background:linear-gradient(160deg,#FBB653 0%,#F27B26 45%,#D93611 100%)}
 .clouds{position:absolute;inset:-10%;filter:blur(40px);opacity:.9}
 .clouds i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,246,236,.95),rgba(255,246,236,0) 68%);animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(6vw,3vh,0) scale(1.15)}}
@@ -361,10 +361,11 @@ body.go .hud,body.go .nav{opacity:1}
     <div class="vc">
       <h2 class="vh" id="vH">Mỗi ý tưởng<br>một bản sắc.<br>Một dấu ấn riêng.</h2>
       <div>
-        <p class="hl"><span>FOCUS là studio thiết kế và sáng tạo kỹ thuật số.</span></p>
-        <p class="hl"><span>Giao diện, chuyển động và vật thể 3D, thiết kế để chạm đến cảm xúc trước tiên.</span></p>
-        <p class="hl"><span>Ít khuôn mẫu, nhiều thử nghiệm.</span></p>
-        <p class="vs">Chúng tôi kiến tạo giao diện và vật thể để người xem cảm nhận trước khi thấu hiểu. Mỗi dự án đều bắt đầu từ một câu hỏi.</p>
+        <p class="hl"><span>Không chạy theo xu hướng.</span></p>
+        <p class="hl"><span>Không giới hạn trong khuôn mẫu.</span></p>
+        <p class="hl"><span>Không tạo ra những thứ chỉ để giống số đông.</span></p>
+        <p class="hl"><span>Mỗi sản phẩm là một cách thể hiện tư duy và màu sắc riêng.</span></p>
+        <p class="vs">KHÔNG CHẠY THEO LỐI MÒN. CHỦ ĐỘNG MỞ RA HƯỚNG ĐI RIÊNG.</p>
       </div>
     </div>
   </div></div>
@@ -1483,4 +1484,25 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es
 <style id="perf-css">.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}</style>
 <script id="perf-js">(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'200px 0px'});['.ash','.contact','.pastel','.vision','.liq','.hero'].forEach(function(q){var el=document.querySelector(q);if(el)io.observe(el)})})();</script>
 <style id="hide3">#about .hz,.ash::before{display:none!important}#liq,#disc,#experiments{display:none!important}</style>
+<style id="bal">
+/* balance: one centred column + one type scale on every screen */
+:root{--col:1180px;--hd:clamp(28px,6vw,92px)}
+.vin,.contact .wrap{max-width:var(--col);margin-inline:auto;text-align:center}
+.vh,.contact h2,.ash-q{font-size:var(--hd)}
+.vc{grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(28px,5vw,64px)}
+.hl,.vs{margin-inline:auto}
+.vin .mono,.contact .label,.ash-k{justify-content:center}
+.contact .wrap>svg{display:block;margin:0 auto 18px}
+.mail{justify-content:center}
+.sbh,.sbs{margin-inline:auto;width:100%}
+.ash-in{text-align:center}
+.ash-f{flex-direction:column;align-items:center;gap:12px}
+</style>
+<style id="lnk">
+.ash{overflow-x:clip;overflow-y:visible;z-index:4}
+.ash::after{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 35%,transparent 100%)}
+.ash .em{bottom:-42vh}
+@keyframes asem{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:.9}70%{opacity:.5}100%{transform:translate(var(--x),-120vh) scale(.2);opacity:0}}
+</style>
+<style id="rm">.mq,.bigword{display:none!important}.contact{padding-block:clamp(20px,3vw,40px) clamp(32px,4vw,56px)}.ash{padding-bottom:clamp(24px,4vw,56px)}</style>
 </body></html>
